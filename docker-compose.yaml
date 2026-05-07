@@ -1,0 +1,15 @@
+# แสดงชื่อและรายละเอียดในหน้าเลือก Service
+x-coolify:
+  name: "My Custom Hello World"
+  description: "แอป POC สำหรับทีม เชื่อมต่อ S3 และ Postgres ภายนอก"
+  icon: "https://cdn-icons-png.flaticon.com/512/25/25231.png"
+  instructions: "กรอกข้อมูลเชื่อมต่อ S3 และ Postgres ด้านล่างนี้เพื่อเริ่มใช้งาน"
+
+services:
+  my-app:
+    image: tutum/hello-world
+    environment:
+      # ตรงนี้คือจุดสำคัญ! Coolify จะสร้างช่อง Input ตามชื่อตัวแปรที่ครอบด้วย ${}
+      - DATABASE_URL=${SERVICE_DATABASE_URL}
+      - S3_BUCKET=${SERVICE_S3_BUCKET}
+      - S3_ACCESS_KEY=${SERVICE_S3_ACCESS_KEY}
